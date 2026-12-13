@@ -124,7 +124,7 @@ const Navbar = () => {
           <span className="w-[1px] h-4 bg-white/10" />
           <Link
             to="/contact"
-            className="btn-primary !px-5 !py-2 !text-[9px] !gap-2 group shadow-lg shadow-metallic-gold/10 hover:shadow-metallic-gold/30 hover:bg-gold-accent active:translate-y-0"
+            className="btn-primary !px-5 !py-2 !text-[9px] !gap-2 group"
           >
             <span className="flex items-center gap-2">
               Book Now
