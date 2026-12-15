@@ -93,11 +93,28 @@ const Services = () => {
           description="Most inquiries need the same foundation: a guide who knows the place, a stay that fits the trip, and reliable transport."
         />
 
-        <div className="space-y-20 md:space-y-28">
+        {/* Jump links for long page — layout only */}
+        <nav
+          className="hidden lg:flex flex-wrap gap-3 mb-14 border-b border-royal-blue/10 pb-6"
+          aria-label="Service sections"
+        >
+          {mainServices.map((service) => (
+            <a
+              key={service.title}
+              href={`#service-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
+              className="btn-ghost !px-4 !py-2.5 !text-[9px]"
+            >
+              {service.title}
+            </a>
+          ))}
+        </nav>
+
+        <div className="space-y-16 md:space-y-20 lg:space-y-24">
           {mainServices.map((service, i) => (
             <div
               key={service.title}
-              className={`flex flex-col ${i % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-10 lg:gap-16 items-center`}
+              id={`service-${service.title.toLowerCase().replace(/\s+/g, '-')}`}
+              className={`scroll-mt-28 flex flex-col ${i % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-14 items-center`}
             >
               <div className="w-full lg:w-1/2" data-aos={i % 2 === 1 ? 'fade-left' : 'fade-right'}>
                 <div className="relative aspect-[4/3] overflow-hidden ss-image-wrap shadow-[var(--shadow-soft)]">
@@ -113,13 +130,13 @@ const Services = () => {
                   {service.tagline}
                 </p>
                 <h2 className="section-heading !mb-4">{service.title}</h2>
-                <p className="text-muted/80 text-[15px] leading-[1.85] font-sans max-w-xl mb-8">
+                <p className="text-muted/80 text-[15px] leading-[1.85] font-sans max-w-xl mb-6">
                   {service.desc}
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-9 border-t border-royal-blue/8 pt-7">
+                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 border-t border-royal-blue/8 pt-6">
                   {service.highlights.map((h) => (
-                    <li key={h} className="flex items-center gap-2.5 text-royal-blue/80 text-[13px] font-sans">
-                      <CheckCircle2 size={14} className="text-metallic-gold shrink-0" aria-hidden="true" />
+                    <li key={h} className="flex items-start gap-2.5 text-royal-blue/80 text-[13px] font-sans">
+                      <CheckCircle2 size={14} className="text-metallic-gold shrink-0 mt-0.5" aria-hidden="true" />
                       {h}
                     </li>
                   ))}
@@ -140,13 +157,16 @@ const Services = () => {
           title={<>Add-ons that fit your <em>plan</em></>}
           description="Layer events, adventure days, or extra safety coordination onto a core itinerary."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10" data-aos="fade-up">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-0 border-t border-metallic-gold/20" data-aos="fade-up">
           {secondaryServices.map((service) => (
-            <div key={service.title} className="border-t border-metallic-gold/25 pt-8">
+            <div
+              key={service.title}
+              className="border-b md:border-b-0 md:border-r border-metallic-gold/15 last:border-0 p-8 md:p-10 flex flex-col"
+            >
               <service.icon size={22} strokeWidth={1.3} className="text-metallic-gold mb-5" aria-hidden="true" />
               <h3 className="font-serif text-xl text-royal-blue font-light mb-3 tracking-tight">{service.title}</h3>
-              <p className="text-muted/70 text-[13px] leading-[1.8] font-sans mb-6">{service.desc}</p>
-              <Link to="/contact" className="btn-text">
+              <p className="text-muted/70 text-[13px] leading-[1.8] font-sans mb-6 flex-1">{service.desc}</p>
+              <Link to="/contact" className="btn-text self-start min-h-[44px]">
                 Ask about this <ArrowRight size={13} />
               </Link>
             </div>

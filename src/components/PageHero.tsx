@@ -88,8 +88,8 @@ const PageHero: React.FC<PageHeroProps> = ({
 
           {actions && (
             <div
-              className={`flex flex-wrap gap-4 mt-10 ${
-                align === 'center' ? 'justify-center' : ''
+              className={`flex flex-col sm:flex-row flex-wrap gap-4 mt-10 ${
+                align === 'center' ? 'justify-center sm:justify-center' : ''
               }`}
             >
               {actions}

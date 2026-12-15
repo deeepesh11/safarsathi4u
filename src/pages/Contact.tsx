@@ -88,8 +88,8 @@ const Contact = () => {
 
       <Section id="inquiry-form" tone="ivory" size="lg" className="scroll-mt-24" ariaLabel="Inquiry form">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Channels */}
-          <div className="lg:col-span-5" data-aos="fade-right">
+          {/* Channels — second on mobile for conversion */}
+          <aside className="lg:col-span-5 order-2 lg:order-1" data-aos="fade-right">
             <SectionHeader
               eyebrow="Reach us"
               title={<>Pick the channel that suits <em>you</em></>}
@@ -104,7 +104,7 @@ const Contact = () => {
                   href={ch.href}
                   target={ch.href.startsWith('http') ? '_blank' : undefined}
                   rel={ch.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-4 p-5 border border-royal-blue/8 bg-white hover:border-metallic-gold/30 transition-colors"
+                  className="flex items-center gap-4 p-5 min-h-[72px] border border-royal-blue/8 bg-white hover:border-metallic-gold/30 transition-colors"
                 >
                   <span className="w-12 h-12 bg-royal-blue text-metallic-gold flex items-center justify-center shrink-0">
                     <ch.icon size={20} aria-hidden="true" />
@@ -140,10 +140,10 @@ const Contact = () => {
               <ShieldCheck size={16} className="text-metallic-gold shrink-0 mt-0.5" aria-hidden="true" />
               We aim to reply within a few hours on business days. Details are used only to plan your trip.
             </p>
-          </div>
+          </aside>
 
-          {/* Form */}
-          <div className="lg:col-span-7" data-aos="fade-left">
+          {/* Form — first on mobile */}
+          <div className="lg:col-span-7 order-1 lg:order-2" data-aos="fade-left">
             <div className="bg-royal-blue text-white p-8 md:p-10 lg:p-12 relative">
               <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-metallic-gold to-transparent opacity-70" aria-hidden="true" />
 
@@ -173,6 +173,7 @@ const Contact = () => {
                           onChange={handleChange}
                           className="form-input-dark !text-lg"
                           placeholder="Your full name"
+                          autoComplete="name"
                         />
                       </div>
                       <div>
@@ -188,6 +189,7 @@ const Contact = () => {
                           onChange={handleChange}
                           className="form-input-dark !text-lg"
                           placeholder="you@email.com"
+                          autoComplete="email"
                         />
                       </div>
                     </div>
@@ -205,6 +207,7 @@ const Contact = () => {
                         onChange={handleChange}
                         className="form-input-dark !text-lg"
                         placeholder="+91 …"
+                        autoComplete="tel"
                       />
                     </div>
 
@@ -295,7 +298,7 @@ const Contact = () => {
                       />
                     </div>
 
-                    <button type="submit" className="btn-primary w-full mt-2">
+                    <button type="submit" className="btn-primary w-full mt-2 min-h-[44px]">
                       <Send size={14} />
                       Send via WhatsApp
                     </button>

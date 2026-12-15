@@ -155,7 +155,11 @@ const Adventure = () => {
           description="Filter by effort level. Every outing can be layered onto a heritage package or booked as a day add-on."
         />
 
-        <div className="flex flex-wrap gap-2 mb-12" role="tablist" aria-label="Intensity filters">
+        <div
+          className="flex flex-wrap gap-2 mb-10 md:mb-12"
+          role="tablist"
+          aria-label="Intensity filters"
+        >
           {filters.map((f) => (
             <button
               key={f.id}
@@ -163,7 +167,7 @@ const Adventure = () => {
               role="tab"
               aria-selected={activeFilter === f.id}
               onClick={() => setActiveFilter(f.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] font-bold border transition-colors ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] font-bold border transition-colors ${
                 activeFilter === f.id
                   ? 'bg-metallic-gold text-royal-blue border-metallic-gold'
                   : 'bg-white border-royal-blue/10 text-muted/70 hover:border-metallic-gold/40'
@@ -175,13 +179,18 @@ const Adventure = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" data-aos="fade-up">
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+          data-aos="fade-up"
+          role="tabpanel"
+          aria-live="polite"
+        >
           {filtered.map((adv) => (
             <article key={adv.title} className="bg-white border border-royal-blue/[0.06] flex flex-col overflow-hidden">
-              <div className="relative h-56 overflow-hidden ss-image-wrap">
+              <div className="relative h-52 md:h-56 overflow-hidden ss-image-wrap">
                 <img src={adv.img} alt={adv.title} className="w-full h-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-royal-blue/80 via-transparent to-transparent" />
-                <div className="absolute top-4 left-4 flex gap-2">
+                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                   <span className={`px-2.5 py-1 text-[9px] uppercase tracking-wider font-bold ${intensityClass[adv.intensity]}`}>
                     {adv.intensity}
                   </span>
@@ -198,15 +207,18 @@ const Adventure = () => {
               </div>
 
               <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted/70">
-                    <Star size={11} fill="#D4AF37" strokeWidth={0} aria-hidden="true" />
-                    {adv.rating}
+                <div className="flex items-baseline justify-between gap-3 mb-3">
+                  <span className="font-serif text-xl text-metallic-gold">{adv.price}</span>
+                  <span className="inline-flex items-center gap-3 text-[10px] uppercase tracking-wider text-muted/55 font-semibold">
+                    <span className="inline-flex items-center gap-1">
+                      <Star size={11} fill="#D4AF37" strokeWidth={0} aria-hidden="true" />
+                      <span className="sr-only">Rating </span>
+                      {adv.rating}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Users size={11} aria-hidden="true" /> {adv.groupSize}
+                    </span>
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-muted/50 font-semibold inline-flex items-center gap-1">
-                    <Users size={11} aria-hidden="true" /> {adv.groupSize}
-                  </span>
-                  <span className="font-serif text-lg text-metallic-gold">{adv.price}</span>
                 </div>
                 <p className="text-[13px] text-muted/75 leading-[1.8] mb-5 flex-1">{adv.desc}</p>
                 <ul className="flex flex-wrap gap-2 mb-6">
@@ -216,7 +228,7 @@ const Adventure = () => {
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="btn-ghost w-full">
+                <Link to="/contact" className="btn-ghost w-full min-h-[44px]">
                   Reserve <ArrowRight size={13} />
                 </Link>
               </div>
@@ -227,7 +239,7 @@ const Adventure = () => {
         {filtered.length === 0 && (
           <div className="text-center py-16">
             <p className="font-serif text-xl text-royal-blue mb-3">No activities in this filter</p>
-            <button type="button" onClick={() => setActiveFilter('All')} className="btn-ghost">
+            <button type="button" onClick={() => setActiveFilter('All')} className="btn-ghost min-h-[44px]">
               Show all
             </button>
           </div>
@@ -266,19 +278,19 @@ const Adventure = () => {
           title={<>Three steps to book an <em>activity</em></>}
           description="Same WhatsApp flow as our packages — clear timing, gear notes, and pickup details."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10" data-aos="fade-up">
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 border-t border-royal-blue/10 pt-10" data-aos="fade-up">
           {[
             { num: '01', title: 'Pick an activity', desc: 'Choose intensity and location — or ask us to match one to your itinerary.' },
             { num: '02', title: 'Confirm details', desc: 'We lock timing, group size, gear, and pickup with transparent pricing.' },
             { num: '03', title: 'Show up ready', desc: 'Guides and equipment are waiting; your concierge stays reachable the whole day.' },
           ].map((step) => (
-            <div key={step.num}>
+            <li key={step.num}>
               <span className="font-serif text-4xl text-metallic-gold/30 font-light tabular-nums">{step.num}</span>
               <h3 className="font-serif text-xl text-royal-blue font-light mt-3 mb-2">{step.title}</h3>
               <p className="text-[14px] text-muted/75 leading-[1.85] max-w-xs">{step.desc}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <CtaBand

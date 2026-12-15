@@ -55,25 +55,30 @@ const CtaBand: React.FC<CtaBandProps> = ({
       </div>
 
       <div className="relative z-10 section-shell">
-        <div className="container-narrow text-center" data-aos="fade-up">
+        <div className="container-narrow text-center max-w-2xl mx-auto" data-aos="fade-up">
           <span className="section-subheading-light justify-center">
             <span className="section-rule" aria-hidden="true" />
             {eyebrow}
             <span className="section-rule" aria-hidden="true" />
           </span>
-          <h2 className="section-heading-light !mb-0 mt-4">{title}</h2>
+          <h2 className="section-heading-light !mb-0 mt-4 text-balance">{title}</h2>
           {description && (
-            <p className="text-white/45 font-sans font-light text-sm md:text-base max-w-xl mx-auto mt-8 leading-relaxed tracking-wide">
+            <p className="text-white/45 font-sans font-light text-sm md:text-base max-w-lg mx-auto mt-6 md:mt-8 leading-relaxed tracking-wide">
               {description}
             </p>
           )}
-          <div className="flex flex-wrap justify-center items-center gap-4 md:gap-6 mt-10">
-            <Link to={primaryTo} className="btn-primary">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center items-stretch sm:items-center gap-3 sm:gap-4 md:gap-5 mt-8 md:mt-10">
+            <Link to={primaryTo} className="btn-primary min-h-[48px] w-full sm:w-auto justify-center">
               {primaryLabel}
-              <ArrowRight size={15} />
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
-            {secondary}
+            <div className="w-full sm:w-auto flex justify-center [&_a]:min-h-[48px] [&_a]:w-full [&_a]:sm:w-auto [&_a]:justify-center">
+              {secondary}
+            </div>
           </div>
+          <p className="mt-6 text-[11px] uppercase tracking-[0.18em] text-white/30 font-sans font-semibold">
+            Free itinerary · Usually replies within a few hours
+          </p>
         </div>
       </div>
     </section>
